@@ -1,0 +1,15 @@
+class Solution:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        solution = []
+        seen = {}
+
+        for i in strs:
+            if ''.join(sorted(i)) in seen:
+                seen[''.join(sorted(i))].append(i)
+            else:
+                seen[''.join(sorted(i))] = [i]
+
+        for v in seen.values():
+            solution.append(v)
+
+        return solution
