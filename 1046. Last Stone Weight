@@ -1,0 +1,19 @@
+class Solution:
+    def lastStoneWeight(self, stones: list[int]) -> int:
+        solution = sorted(stones)
+
+        while len(solution) > 1:
+            if solution[-1] - solution[-2] == 0:
+                solution.pop()
+                solution.pop()
+            else:
+                temp = solution[-1] - solution[-2]
+                solution.pop()
+                solution.pop()
+                solution.append(temp)
+                solution.sort()
+        
+        if len(solution) == 1:
+            return solution[0]
+        else:
+            return 0
