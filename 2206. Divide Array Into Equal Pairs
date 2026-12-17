@@ -1,0 +1,12 @@
+class Solution:
+    def divideArray(self, nums: list[int]) -> bool:
+        temp = sorted(nums)
+
+        while temp:
+            if temp[-1] != temp[-2]:
+                return False
+            else:
+                temp.pop()
+                temp.pop()
+
+        return True
